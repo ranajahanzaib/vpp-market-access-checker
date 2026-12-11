@@ -1,0 +1,60 @@
+{
+  "version": "federal-s2108-1.0.0",
+  "knowledgeCutoff": "2026-12-09",
+  "legalStatus": "ENACTED",
+  "sourceId": "federal-hr2347-enrolled-2026",
+  "enactedAt": "2026-12-03",
+  "marketAccessEffectiveAt": "2028-06-03",
+  "fixedFilingDeadlineDays": 180,
+  "fercActionDeadlineDaysAfterFiling": 180,
+  "annualReportDueMonthDay": "03-30",
+  "facilityCriteria": {
+    "minRatedCapacityWatts": 5000,
+    "maxRatedCapacityWatts": 5000000,
+    "maxResponseSeconds": 900,
+    "citationId": "s2108-facility"
+  },
+  "aggregationCriteria": {
+    "minQualifyingFacilities": 2,
+    "minCombinedCapacityWatts": 100000,
+    "citationId": "s2108-aggregation"
+  },
+  "rules": [
+    {
+      "id": "s2108.facility.capacity",
+      "citationId": "s2108-facility"
+    },
+    {
+      "id": "s2108.facility.behind-meter",
+      "citationId": "s2108-facility"
+    },
+    {
+      "id": "s2108.facility.delivery-response",
+      "citationId": "s2108-facility"
+    },
+    {
+      "id": "s2108.facility.telemetry",
+      "citationId": "s2108-facility"
+    },
+    {
+      "id": "s2108.aggregation.facilities-capacity",
+      "citationId": "s2108-aggregation"
+    },
+    {
+      "id": "s2108.aggregation.telemetry",
+      "citationId": "s2108-aggregation"
+    },
+    {
+      "id": "s2108.protections.effective",
+      "citationId": "s2108-market-access"
+    },
+    {
+      "id": "s2108.dual-participation.double-compensation",
+      "citationId": "s2108-dual-participation"
+    },
+    {
+      "id": "s2108.annual-report",
+      "citationId": "s2108-annual-report"
+    }
+  ]
+}

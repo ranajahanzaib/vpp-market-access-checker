@@ -1,0 +1,65 @@
+{
+  "id": "federal-hr2347-enrolled-2026",
+  "title": "H.R. 2347, enrolled bill — Bipartisan American Affordability and Jobs Act of 2026",
+  "authority": "United States Congress / U.S. Government Publishing Office",
+  "marketId": null,
+  "docketNumber": null,
+  "documentType": "Enrolled bill, Public Law 119-155",
+  "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/pdf/BILLS-119hr2347enr.pdf",
+  "publishedAt": "2026-12-03",
+  "effectiveFrom": "2026-12-03",
+  "effectiveUntil": null,
+  "retrievedAt": "2026-12-09",
+  "reviewedAt": "2026-12-09",
+  "contentHash": "sha256:720b6e51c20cdc2d4c1d5f3bf7f69e63aad08cb4dd9b2001018fcda4afdd5fe0",
+  "status": "CURRENT",
+  "supersedesSourceId": null,
+  "citations": [
+    {
+      "id": "s2108-facility",
+      "section": "§2108(a), adding FPA §3(30)(A)–(D); specifically §3(30)(A)(i)–(ii), (B), (C), (D)(i)–(ii)",
+      "page": 108,
+      "excerpt": "not less than 5 kilowatts and not more than 5 megawatts",
+      "applicableFrom": "2026-12-03"
+    },
+    {
+      "id": "s2108-aggregation",
+      "section": "§2108(a), adding FPA §3(31)(A)–(B)",
+      "page": 109,
+      "excerpt": "an aggregation of 2 or more qualifying BTM DES facilities",
+      "applicableFrom": "2026-12-03"
+    },
+    {
+      "id": "s2108-market-access",
+      "section": "§2108(c), adding FPA §230(b)–(c)(1)–(2)",
+      "page": 110,
+      "excerpt": "Effective on the date that is 18 months after the date of enactment",
+      "applicableFrom": "2028-06-03"
+    },
+    {
+      "id": "s2108-filings",
+      "section": "§2108(c), adding FPA §230(d)(1)–(2)",
+      "page": 110,
+      "excerpt": "Not later than 180 days after the date of enactment",
+      "applicableFrom": "2026-12-03"
+    },
+    {
+      "id": "s2108-dual-participation",
+      "section": "§2108(c), adding FPA §230(f)(1)–(4)",
+      "page": 111,
+      "excerpt": "No qualifying BTM DES facility or qualifying BTM DES aggregation shall receive double compensation",
+      "applicableFrom": "2026-12-03"
+    },
+    {
+      "id": "s2108-annual-report",
+      "section": "§2108(c), adding FPA §230(g)",
+      "page": 113,
+      "excerpt": "not later than March 30 of each year",
+      "applicableFrom": "2026-12-03"
+    }
+  ],
+  "interpretationNotes": [
+    "Statutory qualification and protections are distinct from market tariff acceptance, registration, software readiness, and operational eligibility.",
+    "The enrolled bill text is cited; the enacted public-law package was not directly retrievable during this review. Enactment date was corroborated by the White House signing fact sheet."
+  ]
+}

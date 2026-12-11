@@ -17,11 +17,13 @@ See [docs/product-scope.md](docs/product-scope.md), [docs/limitations.md](docs/l
 ## Interface & feature gallery
 
 ### Assessment trace & statutory layer
+
 Clicking any fleet row or market card opens the deterministic rule trace, product-level status grid, and the FPA §2108 statutory screen with source citations.
 
 ![Assessment Trace and Section 2108 Screen](docs/screenshots/assessment-trace.png)
 
 ### Fleet builder & Section 2108 evaluator (`/fleets/new`)
+
 Add individual behind-the-meter facility records, run the deterministic Section 2108 screen, save locally in the browser, or export a JSON report.
 
 ![Fleet Builder with Section 2108 PASS Result](docs/screenshots/fleet-builder.png)
@@ -30,11 +32,13 @@ Add individual behind-the-meter facility records, run the deterministic Section 
 <summary>Additional views: Market directory &amp; Methodology</summary>
 
 #### Six organized markets directory
+
 Filterable directory of FERC-jurisdictional organized markets with docket references and snapshot dates.
 
 ![Six Organized Markets Directory](docs/screenshots/market-directory.png)
 
 #### Methodology & evidence handling (`/methodology`)
+
 Documents temporal precision, capacity accounting, decision traces, and source links.
 
 ![Methodology and Limitations Page](docs/screenshots/methodology.png)
@@ -103,6 +107,7 @@ Statutory protections: NOT_YET_EFFECTIVE (effective 2028-06-03).
 ```
 
 REST API endpoints (documented in [docs/api.md](docs/api.md) and [docs/openapi.yaml](docs/openapi.yaml)):
+
 - `GET /api/v1/health` — process health and coverage marker
 - `GET /api/v1/markets` — dated market schedule summary records
 - `POST /api/v1/assessments/evaluate` — conservative wholesale market assessment

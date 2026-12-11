@@ -1,0 +1,27 @@
+{
+  "assessmentDate": "2026-12-09",
+  "facilityInventoryComplete": true,
+  "aggregationMeteringTelemetrySufficient": true,
+  "participatingInWholesaleMarket": true,
+  "hasStateRetailProgram": false,
+  "facilities": [
+    {
+      "facilityId": "example-facility-1",
+      "ratedCapacityWatts": 50000,
+      "behindRetailCustomerMeter": true,
+      "canDeliverElectricityWithin15Minutes": true,
+      "operatorCanDispatchAndAdjustOutput": true,
+      "meteringTelemetrySufficientForDispatchAndGridFlows": true,
+      "canDeliverElectricity": true
+    },
+    {
+      "facilityId": "example-facility-2",
+      "ratedCapacityWatts": 50000,
+      "behindRetailCustomerMeter": true,
+      "canDeliverElectricityWithin15Minutes": true,
+      "operatorCanDispatchAndAdjustOutput": true,
+      "meteringTelemetrySufficientForDispatchAndGridFlows": true,
+      "canDeliverElectricity": true
+    }
+  ]
+}

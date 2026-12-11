@@ -1,46 +1,32 @@
-## Contributing
+# Contributing
 
-We welcome contributions of all kinds to improve this project! Here's how you can get involved:
+Contributions to GridAccess are welcome. For substantial changes, open an issue first to discuss the scope. For security vulnerabilities, follow [SECURITY.md](.github/SECURITY.md) instead of opening a public issue.
 
-1. **Fork the Repository**: Start by forking the repository to your GitHub account.
+## Development setup
 
-2. **Clone Your Fork**: Clone the forked repository to your local machine:
+Requirements: Node.js 22 and pnpm 10.
 
-   ```bash
-   git clone <repo_url>
-   cd repo_dir
-   ```
+```sh
+git clone https://github.com/ranajahanzaib/vpp-market-access-checker.git
+cd vpp-market-access-checker
+pnpm install --frozen-lockfile
+pnpm dev
+```
 
-3. **Create a Branch**: Create a new branch for your feature or bug fix:
+## Before submitting a change
 
-   ```bash
-   git checkout -b feature-name
-   ```
+Run the checks relevant to the files you changed:
 
-4. **Make Changes**: Make your changes to the codebase. Be sure to follow existing code style and conventions.
+```sh
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm rules:validate
+pnpm build
+```
 
-5. **Commit Changes**: Commit your changes with a clear and descriptive message:
+For changes to source metadata, also run `pnpm sources:check`. This command retrieves the allowlisted public source PDF and verifies its recorded hash.
 
-   ```bash
-   git commit -m "Add detailed description of the changes"
-   ```
+Regulatory changes should cite the controlling source, version, effective date, and exact section or page. Keep unknown or unverified requirements explicit; do not infer eligibility from incomplete evidence. Do not include customer-identifying fleet information, credentials, API keys, or other secrets in commits, fixtures, issues, or logs.
 
-6. **Push Changes**: Push your changes to your fork:
-
-   ```bash
-   git push origin feature-name
-   ```
-
-7. **Submit a Pull Request**: Open a pull request from your branch to the main repository's branch. Include a detailed description of your changes and the problem they solve.
-
-8. **Review and Feedback**: Participate in the review process. Make any requested changes, and your contribution will be merged!
-
-### Guidelines
-
-- Ensure your code follows the existing style and conventions.
-- Include tests for any new functionality or bug fixes.
-- Write clear, concise commit messages and pull request descriptions.
-
-### Issues
-
-Feel free to report bugs or suggest enhancements by creating an issue. Be sure to include detailed information about the problem and, if possible, steps to reproduce it.
+Use a focused branch and commit message. Pull requests should explain the change, verification performed, and any known limitations.

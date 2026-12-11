@@ -1,0 +1,64 @@
+openapi: 3.1.0
+info:
+  title: GridAccess API
+  version: 0.1.0
+  description: Timeline summary and conservative assessment API; no complete tariff eligibility bundle is included.
+servers:
+  - url: http://localhost:3000
+paths:
+  /api/v1/health:
+    get:
+      summary: Check local service health
+      responses:
+        '200': {description: Service health and evidence-coverage marker}
+  /api/v1/markets:
+    get:
+      summary: List market timeline summaries
+      responses:
+        '200': {description: Six historical timeline summaries and current implementation context}
+  /api/v1/assessments/evaluate:
+    post:
+      summary: Evaluate a fleet against the currently compiled deterministic rules
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, marketId, deviceCount, ratedPowerKw, exportVerified, telemetry, utilityApproval, assessmentDate]
+              properties:
+                name: {type: string, minLength: 1}
+                marketId: {type: string}
+                deviceCount: {type: integer, minimum: 1}
+                ratedPowerKw: {type: number, exclusiveMinimum: 0}
+                exportVerified: {type: boolean}
+                telemetry: {type: string, enum: [verified, partial, unknown]}
+                utilityApproval: {type: string, enum: [approved, pending, unknown]}
+                assessmentDate: {type: string, format: date}
+      responses:
+        '200': {description: Conservative decision trace; unsupported product rules remain unknown}
+        '400': {description: Invalid JSON}
+        '413': {description: Body too large}
+        '422': {description: Schema or evaluation error}
+  /api/v1/statutory/evaluate:
+    post:
+      summary: Evaluate explicit facility inputs against the §2108 statutory layer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [assessmentDate, facilities, facilityInventoryComplete, aggregationMeteringTelemetrySufficient, participatingInWholesaleMarket, hasStateRetailProgram]
+              properties:
+                assessmentDate: {type: string, format: date}
+                facilities: {type: array, items: {type: object}}
+                facilityInventoryComplete: {type: boolean}
+                aggregationMeteringTelemetrySufficient: {type: [boolean, 'null']}
+                participatingInWholesaleMarket: {type: [boolean, 'null']}
+                hasStateRetailProgram: {type: [boolean, 'null']}
+      responses:
+        '200': {description: Facility traces, aggregation test, statutory milestones, and citations}
+        '400': {description: Invalid JSON}
+        '413': {description: Body too large}
+        '422': {description: Schema error}

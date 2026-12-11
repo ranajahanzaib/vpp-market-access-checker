@@ -1,55 +1,142 @@
-# Project Title
+# GridAccess
 
-[![GitHub license](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE) [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg)](./CONTRIBUTING.md)
+Evidence-oriented market access intelligence for distributed energy resources (DERs) and virtual power plants (VPPs). GridAccess organizes FERC Order 2222 implementation milestones and provides a deterministic, fail-closed assessment engine that surfaces missing tariff or statutory evidence explicitly rather than assuming eligibility.
 
-One-line description of what this project does and who it's for.
+![GridAccess Market Access Overview](docs/screenshots/overview.png)
 
-## Features
+## Problem & approach
 
-- Feature one
-- Feature two
-- Feature three
+Distributed energy resource aggregators face fragmented, shifting wholesale market rules across U.S. ISOs/RTOs alongside new federal statutory criteria. GridAccess separates **what is verified** from **what remains unreviewed**:
 
-## Getting Started
+- **Fail-closed wholesale market assessment**: Evaluates declared fleet parameters against versioned rules and emits explicit `UNKNOWN` outcomes whenever reviewed tariff pathways, telemetry, or utility coordination evidence are absent.
+- **Standalone FPA §2108 statutory evaluator**: Evaluates individual behind-the-meter facility inventories, aggregation-level metering/telemetry, statutory effective dates (`2028-06-03`), and retail double-compensation / annual reporting flags separately from tariff enrollment.
+- **Six-market Order 2222 directory**: Tracks CAISO, ISO-NE, NYISO, PJM, MISO, and SPP historical implementation milestones (August 2024 FERC snapshot with June 2026 FERC implementation context).
 
-### Prerequisites
+See [docs/product-scope.md](docs/product-scope.md), [docs/limitations.md](docs/limitations.md), and [docs/methodology.md](docs/methodology.md) for full scope and evidence boundaries.
 
-List anything the user needs to have installed before they can use this project.
+## Interface & feature gallery
 
-### Installation
+### Assessment trace & statutory layer
+Clicking any fleet row or market card opens the deterministic rule trace, product-level status grid, and the FPA §2108 statutory screen with source citations.
 
-```bash
-# Clone the repository
-git clone https://github.com/username/repo-name.git
-cd repo-name
+![Assessment Trace and Section 2108 Screen](docs/screenshots/assessment-trace.png)
 
-# Install dependencies
-# add your install command here
+### Fleet builder & Section 2108 evaluator (`/fleets/new`)
+Add individual behind-the-meter facility records, run the deterministic Section 2108 screen, save locally in the browser, or export a JSON report.
+
+![Fleet Builder with Section 2108 PASS Result](docs/screenshots/fleet-builder.png)
+
+<details>
+<summary>Additional views: Market directory &amp; Methodology</summary>
+
+#### Six organized markets directory
+Filterable directory of FERC-jurisdictional organized markets with docket references and snapshot dates.
+
+![Six Organized Markets Directory](docs/screenshots/market-directory.png)
+
+#### Methodology & evidence handling (`/methodology`)
+Documents temporal precision, capacity accounting, decision traces, and source links.
+
+![Methodology and Limitations Page](docs/screenshots/methodology.png)
+
+</details>
+
+## Local development
+
+Requires Node.js 20.9 or newer and `pnpm`.
+
+```sh
+pnpm install
+pnpm dev
 ```
 
-### Usage
+Open [http://localhost:3000](http://localhost:3000). To serve a production build on port 3001:
 
-```bash
-# Add your run command here
+```sh
+pnpm build
+pnpm exec next start -p 3001
 ```
 
-## Contributing
+## CLI & API usage
 
-We'd love to accept your patches and contributions to this project. There are just a few guidelines you need to follow.
+Run deterministic assessments directly from the command line using the synthetic fixtures in `fixtures/fleets/` (for demonstration only; not verified facility evidence):
 
-### [Code of Conduct](./CODE_OF_CONDUCT.md)
+```sh
+pnpm assess -- --fleet fixtures/fleets/residential-battery.json --market caiso --as-of 2026-12-09
+```
 
-This project follows the [Contributor Covenant](https://www.contributor-covenant.org/) as its Code of Conduct, and we expect all project participants to adhere to it. Kindly read the [full guide](./CODE_OF_CONDUCT.md) to understand what actions will not be tolerated.
+Example output:
 
-### [Contributing Guide](./CONTRIBUTING.md)
+```text
+Residential storage fleet · caiso · 2026-12-09
+Verdict: INSUFFICIENT_INFORMATION; declared nameplate 200,000 W.
+- UNKNOWN: Market geography confirmed — State, utility territory, node, and aggregation zone have not been supplied or verified.
+- UNKNOWN: Export and demand-reduction capability — Export is declared, but not tied to reviewed tariff evidence.
+- UNKNOWN: Telemetry qualification — Metering and telemetry evidence is incomplete.
+- UNKNOWN: Distribution utility coordination — Specific distribution utility review and approval evidence is required.
+- UNKNOWN: Participation model and product rules — No reviewed, current tariff rule bundle is available for this market pathway.
+Products:
+- UNKNOWN: Energy
+- UNKNOWN: Capacity
+- UNKNOWN: Regulation
+- UNKNOWN: Spinning reserve
+- UNKNOWN: Non-spinning reserve
+```
 
-Read our [contributing guide](./CONTRIBUTING.md) to learn about our development process, how to propose bug fixes and improvements, and how to build and test your changes to the project.
+Evaluate an explicit FPA §2108 facility inventory:
 
-### Issues
+```sh
+pnpm assess -- --statutory fixtures/fleets/section-2108-example.json
+```
 
-Feel free to submit issues and enhancement requests. Use the template provided when creating an issue to ensure your request is clear and actionable.
+Example output:
 
-See the open issues for a complete list of proposed features (and known issues).
+```text
+Public Law 119-155, §2108 · 2026-12-09
+Aggregation criteria: PASS; 2 confirmed facilities; 100,000 W.
+Statutory protections: NOT_YET_EFFECTIVE (effective 2028-06-03).
+- PASS: At least two qualifying facilities with combined rated capacity ≥100 kW — 2 facility records are confirmed qualifying, totaling 100000 W. Facility inventory is marked complete.
+- PASS: Aggregation-level metering and telemetry sufficient for dispatch and settlement — Aggregation-level capability is declared sufficient; confirm against implementation guidance.
+- UNKNOWN: Statutory wholesale market access protections in effect — The statutory protection effective date is 2028-06-03; this is not a present operational enrollment right.
+- NOT_APPLICABLE: Retail participation and double-compensation protocol — No state-jurisdictional retail program is declared.
+- UNKNOWN: Annual public report obligation — Participation is declared; the statutory annual report is due by March 30 and report completion is not tracked here.
+```
+
+REST API endpoints (documented in [docs/api.md](docs/api.md) and [docs/openapi.yaml](docs/openapi.yaml)):
+- `GET /api/v1/health` — process health and coverage marker
+- `GET /api/v1/markets` — dated market schedule summary records
+- `POST /api/v1/assessments/evaluate` — conservative wholesale market assessment
+- `POST /api/v1/statutory/evaluate` — FPA §2108 statutory facility/aggregation screen
+
+## Verification & testing
+
+```sh
+pnpm typecheck
+pnpm lint
+pnpm build
+pnpm rules:validate
+pnpm sources:check
+pnpm test
+```
+
+(`pnpm sources:check` verifies the `www.govinfo.gov` source hash over HTTPS and requires outbound network access.)
+
+## Architecture and evidence
+
+- [Architecture](docs/architecture.md)
+- [Rule engine](docs/rules-engine.md)
+- [Regulatory sources](docs/regulatory-sources.md)
+- [Limitations](docs/limitations.md)
+- [Product scope](docs/product-scope.md)
+- [API](docs/api.md)
+
+## Coverage
+
+The market directory includes CAISO, ISO-NE, NYISO, PJM, MISO, and SPP historical timeline summaries. It does not contain reviewed product eligibility, registration, or complete tariff pathways. Section 2108 evaluation is limited to the enacted statutory facility and aggregation criteria represented in the cited source bundle; it does not infer facts or confirm state-program enrollment. ERCOT is not presented as an Order 2222 implementation region.
+
+## Deployment
+
+The supported setup is local Next.js development and production build. Cloudflare Workers, D1 storage, source monitoring, and hosted deployment are not configured. GridAccess is an evidence-oriented prototype, not legal advice or a complete market enrollment determination.
 
 ## License & Custom Work
 
